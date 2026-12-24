@@ -1,0 +1,1381 @@
+```html
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STUDY ON – Smart Study Coach</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0A84FF" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 10% 0%, rgba(10, 132, 255, 0.2), transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(94, 92, 230, 0.16), transparent 38%),
+        #000000;
+    }
+    .ios-card {
+      background: rgba(28, 28, 30, 0.8);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tab-fade { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="text-white font-sans antialiased min-h-screen flex justify-center selection:bg-[#0A84FF]/30">
+
+  <div class="w-full max-w-md md:max-w-3xl lg:max-w-5xl min-h-screen flex flex-col relative pb-28">
+
+    <!-- Oberer Header (iOS-Stil) -->
+    <header class="px-5 md:px-8 pt-6 pb-3 flex items-center justify-between sticky top-0 z-20 bg-black/70 backdrop-blur-2xl border-b border-white/[0.06]">
+      <div class="flex items-center gap-3">
+        <!-- Logo: Kaputter Controller (SVG) -->
+        <div class="w-10 h-10 rounded-[14px] bg-gradient-to-br from-[#0A84FF] to-[#5E5CE6] flex items-center justify-center shadow-lg shadow-[#0A84FF]/25 relative overflow-hidden">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-label="Kaputter Controller Logo">
+            <path d="M6 12h4M8 10v4" />
+            <path d="M15 11h.01M18 13h.01" />
+            <path d="M10.2 6H7a5 5 0 0 0-5 5v1.5a4.5 4.5 0 0 0 7.6 3.3L11.5 14l2.2 2.4A4.5 4.5 0 0 0 22 13.5V11a5 5 0 0 0-5-5h-2.4" />
+            <path d="M11.5 5.5 13 8.5l-2 2.5 1.8 3.2" stroke="#FFD60A" stroke-width="2" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-[17px] font-semibold tracking-tight text-white leading-tight">STUDY ON</h1>
+          <p class="text-[11px] text-[#8E8E93] font-medium">Lern-Flow · Noten · Sidequests</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-[#1C1C1E]/90 border border-white/[0.08] px-3 py-1.5 rounded-full">
+          <span class="text-xs font-semibold text-[#64D2FF]" id="header-level">Lvl 1</span>
+          <span class="text-[10px] text-[#8E8E93] font-medium" id="header-xp">0 XP</span>
+        </div>
+        <div class="flex items-center gap-1.5 bg-[#1C1C1E]/90 border border-white/[0.08] px-3 py-1.5 rounded-full">
+          <span class="text-sm" aria-hidden="true">🔥</span>
+          <span id="header-streak" class="text-xs font-semibold text-[#FFD60A]">3 Tage</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hauptbereich -->
+    <main class="flex-1 px-5 md:px-8 pt-4 space-y-4">
+
+      <!-- ==================== TAB 1: START ==================== -->
+      <section id="tab-home" class="tab-fade space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Hero Card -->
+          <div class="ios-card rounded-[28px] p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-1.5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#64D2FF]">Dein Fokus heute</p>
+              <h2 class="text-2xl font-bold tracking-tight text-white">Bleib im Flow 🚀</h2>
+              <p class="text-xs text-[#AEAEB2]">Kurze Sessions auf dem Schulweg oder in der Pause bringen dich am schnellsten voran.</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="rounded-2xl bg-black/40 border border-white/[0.06] p-3">
+                <p id="stat-due" class="text-xl font-bold text-white">0</p>
+                <p class="text-[10px] text-[#8E8E93] font-medium">Offen</p>
+              </div>
+              <div class="rounded-2xl bg-black/40 border border-white/[0.06] p-3">
+                <p id="stat-correct" class="text-xl font-bold text-[#30D158]">0</p>
+                <p class="text-[10px] text-[#8E8E93] font-medium">Richtig</p>
+              </div>
+              <div class="rounded-2xl bg-black/40 border border-white/[0.06] p-3">
+                <p id="stat-mistakes" class="text-xl font-bold text-[#FF453A]">0</p>
+                <p class="text-[10px] text-[#8E8E93] font-medium">Fehler</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="switchTab('cards')" class="py-3 rounded-2xl bg-[#0A84FF] hover:bg-[#0071E3] text-sm font-semibold text-white transition active:scale-[0.98]">
+                Lernen starten
+              </button>
+              <button type="button" onclick="switchTab('test')" class="py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-sm font-semibold text-white transition active:scale-[0.98]">
+                Probetest
+              </button>
+            </div>
+          </div>
+
+          <!-- Wochen-Einschätzung -->
+          <div class="ios-card rounded-[28px] p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-bold text-white">Wöchentliche Einschätzung</h3>
+                <p id="weekly-summary" class="text-xs text-[#8E8E93]">Starte heute deine erste Karte!</p>
+              </div>
+              <span class="text-xs font-semibold text-[#30D158] bg-[#30D158]/15 px-2.5 py-1 rounded-full" id="weekly-total">0 diese Woche</span>
+            </div>
+            <div id="weekly-chart" class="grid grid-cols-7 gap-2 items-end h-28 pt-2"></div>
+            <div class="pt-2 border-t border-white/[0.06] flex items-center justify-between text-xs">
+              <span class="text-[#8E8E93]">Sidequests erledigt</span>
+              <span id="home-sidequest-count" class="font-semibold text-[#FFD60A]">0 / 365</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Belohnungssystem / XP-Balken -->
+        <div class="ios-card rounded-[28px] p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-white">Belohnungs-Status</h3>
+              <p class="text-[11px] text-[#8E8E93]">Sammle XP durch Karten, Sidequests & Probetests</p>
+            </div>
+            <span id="reward-level-badge" class="text-xs font-bold text-[#64D2FF] bg-[#0A84FF]/15 px-3 py-1 rounded-full">Level 1</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+            <div id="reward-xp-bar" class="h-full bg-gradient-to-r from-[#0A84FF] to-[#5E5CE6] rounded-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-[#8E8E93]">
+            <span id="reward-xp-text">0 / 100 XP bis Level 2</span>
+            <span id="reward-tests-text">0 Tests abgeschlossen</span>
+          </div>
+        </div>
+
+        <!-- Volle Startseite: Notenschnitt, Nächster Reminder & Schnellaktionen -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="ios-card rounded-[24px] p-5 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Notenschnitt</p>
+              <p id="home-grade-avg" class="text-2xl font-bold text-[#30D158] mt-0.5">–</p>
+              <p id="home-grade-count" class="text-[11px] text-[#8E8E93]">0 Noten erfasst</p>
+            </div>
+            <button type="button" onclick="switchTab('grades')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">
+              Noten
+            </button>
+          </div>
+
+          <div class="ios-card rounded-[24px] p-5 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Nächster Reminder</p>
+              <p id="home-next-reminder-time" class="text-xl font-bold text-[#64D2FF] mt-0.5">–</p>
+              <p id="home-next-reminder-title" class="text-[11px] text-[#8E8E93] truncate max-w-[160px]">Keine Reminder</p>
+            </div>
+            <button type="button" onclick="switchTab('reminders')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">
+              Timer
+            </button>
+          </div>
+
+          <div class="ios-card rounded-[24px] p-5 flex flex-col justify-center gap-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Quick-Boost</p>
+            <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="switchTab('scan')" class="py-2 rounded-xl bg-[#0A84FF]/20 border border-[#0A84FF]/30 text-xs font-semibold text-[#64D2FF] hover:bg-[#0A84FF]/30 transition">
+              📷 Scan
+            </button>
+            <button type="button" onclick="switchTab('sidequest')" class="py-2 rounded-xl bg-[#FFD60A]/15 border border-[#FFD60A]/30 text-xs font-semibold text-[#FFD60A] hover:bg-[#FFD60A]/25 transition">
+              ✨ Quest
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meine Fächer (Auswahl) -->
+      <div class="ios-card rounded-[28px] p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-white">Meine Fächer</h3>
+            <p class="text-[11px] text-[#8E8E93]">Wähle deine Fächer aus – sie erscheinen überall in der App</p>
+          </div>
+          <span id="subjects-count-badge" class="text-xs font-semibold text-[#64D2FF] bg-[#0A84FF]/15 px-3 py-1 rounded-full">0 Fächer</span>
+        </div>
+        <div id="subjects-chips" class="flex flex-wrap gap-2"></div>
+        <div class="flex gap-2 pt-1">
+          <input id="new-subject-input" type="text" placeholder="Eigenes Fach (z.B. Politik)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/[0.08] text-sm text-white placeholder-[#636366] focus:outline-none focus:border-[#0A84FF]" />
+          <button type="button" onclick="addCustomSubject()" class="px-4 py-2.5 rounded-xl bg-[#0A84FF] hover:bg-[#0071E3] text-xs font-semibold text-white transition">
+            + Fach
+          </button>
+        </div>
+      </div>
+      </section>
+
+      <!-- ==================== TAB 2: LERNKARTEN ==================== -->
+      <section id="tab-cards" class="tab-fade hidden space-y-4">
+        <div class="flex items-center justify-between pt-1">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-white">Lernkarten</h2>
+            <p class="text-xs text-[#8E8E93]">Tippe auf die Karte zum Umdrehen</p>
+          </div>
+          <span id="card-counter" class="text-xs font-semibold bg-white/10 px-3 py-1.5 rounded-full">0 / 0</span>
+        </div>
+
+        <!-- Karteistapel-Leiste (nach Fach sortiert) -->
+        <div class="ios-card rounded-[24px] p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#64D2FF]">Karteistapel nach Fach</span>
+            <span id="deck-sort-label" class="text-[11px] text-[#8E8E93] font-medium">A → Z sortiert</span>
+          </div>
+          <div id="deck-tabs" class="flex gap-2 overflow-x-auto pb-1"></div>
+        </div>
+
+        <div id="flashcard" onclick="flipCard()" class="ios-card rounded-[28px] p-8 min-h-[240px] flex flex-col items-center justify-center text-center cursor-pointer active:scale-[0.99] transition space-y-3">
+          <span id="card-subject" class="text-[11px] font-semibold uppercase tracking-wider text-[#64D2FF] bg-[#0A84FF]/15 px-3 py-1 rounded-full">Fach</span>
+          <p id="card-text" class="text-xl md:text-2xl font-bold text-white whitespace-pre-line leading-snug">Keine Karten</p>
+          <p id="card-hint" class="text-[11px] text-[#8E8E93]">Antippen für Antwort</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" onclick="rateCard(false)" class="py-3.5 rounded-2xl bg-[#FF453A]/15 border border-[#FF453A]/30 text-sm font-semibold text-[#FF453A] hover:bg-[#FF453A]/25 transition active:scale-[0.98]">
+            ✗ Noch üben (+2 XP)
+          </button>
+          <button type="button" onclick="rateCard(true)" class="py-3.5 rounded-2xl bg-[#30D158] hover:bg-[#28B84D] text-sm font-semibold text-black transition active:scale-[0.98]">
+            ✓ Gewusst (+10 XP)
+          </button>
+        </div>
+
+        <!-- Nach Fach sortierte Übersicht mit Löschen-Button -->
+        <div class="ios-card rounded-[24px] p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">Alle Karteikarten nach Fach</h3>
+              <p class="text-[11px] text-[#8E8E93]">Alphabetisch nach Fach sortiert · antippen zum Lernen</p>
+            </div>
+            <span id="cards-total-badge" class="text-xs font-semibold text-[#64D2FF] bg-[#0A84FF]/15 px-3 py-1 rounded-full">0 Karten</span>
+          </div>
+          <div id="cards-by-subject" class="space-y-3"></div>
+        </div>
+
+        <!-- Neue Karte anlegen -->
+        <div class="ios-card rounded-[24px] p-5 space-y-3">
+          <h3 class="text-sm font-bold text-white">Neue Lernkarte hinzufügen</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <select id="new-card-subject" class="p-3 rounded-xl bg-black/50 border border-white/[0.08] text-sm text-white focus:outline-none">
+              <option value="Englisch">Englisch</option>
+              <option value="Mathe">Mathe</option>
+            </select>
+            <input id="new-card-front" type="text" placeholder="Frage / Vokabel" class="p-3 rounded-xl bg-black/50 border border-white/[0.08] text-sm text-white placeholder-[#636366] focus:outline-none focus:border-[#0A84FF]" />
+            <input id="new-card-back" type="text" placeholder="Antwort / Übersetzung" class="p-3 rounded-xl bg-black/50 border border-white/[0.08] text-sm text-white placeholder-[#636366] focus:outline-none focus:border-[#0A84FF]" />
+          </div>
+          <button type="button" onclick="addManualCard()" class="w-full py-2.5 rounded-xl bg-[#0A84FF] hover:bg-[#0071E3] text-sm font-semibold text-white transition">
+            Karte speichern
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: VOKABEL-SCANNER ==================== -->
+      <section id="tab-scan" class="tab-fade hidden space-y-4">
+        <div class="pt-1">
+          <h2 class="text-2xl font-bold tracking-tight text-white">Vokabel-Scanner</h2>
+          <p class="text-xs text-[#8E8E93]">Foto hochladen oder Text im Format „Wort - Übersetzung“ einfügen</p>
+        </div>
+
+        <div class="ios-card rounded-[28px] p-5 space-y-4">
+          <label class="block w-full p-4 rounded-2xl border border-dashed border-[#0A84FF]/50 bg-[#0A84FF]/10 text-center cursor-pointer hover:bg-[#0A84FF]/15 transition">
+            <span class="text-sm font-semibold text-[#64D2FF]">📷 Foto auswählen / Kamera öffnen</span>
+            <input type="file" accept="image/*" capture="environment" onchange="handleScanImage(event)" class="hidden" />
+          </label>
+          <p id="scan-status" class="text-xs text-[#8E8E93] text-center hidden"></p>
+          <textarea id="scan-text" rows="5" placeholder="Beispiel:&#10;dog - Hund&#10;cat - Katze&#10;library - Bibliothek" class="w-full p-3.5 rounded-2xl bg-black/50 border border-white/[0.08] text-sm text-white placeholder-[#636366] focus:outline-none focus:border-[#0A84FF]"></textarea>
+          <button type="button" onclick="saveScannedCards()" class="w-full py-3 rounded-2xl bg-[#0A84FF] hover:bg-[#0071E3] text-sm font-semibold text-white transition">
+            Als Lernkarten speichern
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: SIDEQUEST (365) ==================== -->
+      <section id="tab-sidequest" class="tab-fade hidden space-y-4">
+        <div class="flex items-center justify-between pt-1">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-white">Sidequests</h2>
+            <p class="text-xs text-[#8E8E93]">365 Ideen gegen Langeweile</p>
+          </div>
+          <span id="sq-progress" class="text-xs font-semibold text-[#FFD60A] bg-[#FFD60A]/15 px-3 py-1.5 rounded-full">0 / 365</span>
+        </div>
+
+        <div class="ios-card rounded-[28px] p-6 space-y-5 text-center">
+          <span id="sq-badge" class="inline-block text-xs font-semibold text-[#64D2FF] bg-[#0A84FF]/15 px-3 py-1 rounded-full">Tag 1 von 365</span>
+          <p id="sq-text" class="text-xl font-bold text-white leading-snug min-h-[64px] flex items-center justify-center"></p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="changeSidequest(-1)" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">← Zurück</button>
+            <button type="button" onclick="randomSidequest()" class="py-2.5 rounded-xl bg-[#5E5CE6]/25 border border-[#5E5CE6]/40 text-xs font-semibold text-[#BF5AF2] transition">🎲 Zufall</button>
+            <button type="button" onclick="changeSidequest(1)" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">Weiter →</button>
+          </div>
+          <button id="sq-done-btn" type="button" onclick="toggleSidequestDone()" class="w-full py-3.5 rounded-2xl bg-[#30D158] hover:bg-[#28B84D] text-sm font-semibold text-black transition">
+            ✓ Als erledigt abhaken (+15 XP)
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: PROBETEST (SCHRIFTLICH) ==================== -->
+      <section id="tab-test" class="tab-fade hidden space-y-4 pb-6">
+        <div class="flex items-center justify-between pt-1">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-white">Probetest</h2>
+            <p class="text-xs text-[#8E8E93]">Schriftliche Klassenarbeit aus deinen Lernkarten</p>
+          </div>
+          <span id="test-progress-badge" class="text-xs font-semibold bg-[#0A84FF]/15 border border-[#0A84FF]/30 text-[#64D2FF] px-3 py-1.5 rounded-full">Bereit</span>
+        </div>
+
+        <div id="test-start" class="ios-card rounded-[28px] p-6 space-y-5">
+          <div class="text-center space-y-2">
+            <div class="text-4xl">✍️</div>
+            <h3 class="text-xl font-bold text-white tracking-tight">Schriftlicher Probetest</h3>
+            <p class="text-xs text-[#AEAEB2] leading-relaxed">
+              Erstelle ein echtes Übungsblatt mit Schreibfeldern. Danach vergleichst du deine Antworten mit der Musterlösung und bewertest sie selbst.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-black/40 border border-white/[0.06] p-3">
+              <label for="test-subject-filter" class="block text-[10px] font-semibold uppercase tracking-wider text-[#8E8E93] mb-1.5">Fach</label>
+              <select id="test-subject-filter" class="w-full bg-transparent text-sm font-semibold text-white focus:outline-none">
+                <option value="ALL" class="bg-[#1C1C1E]">Alle Fächer</option>
+              </select>
+            </div>
+            <div class="rounded-2xl bg-black/40 border border-white/[0.06] p-3">
+              <label for="test-count-select" class="block text-[10px] font-semibold uppercase tracking-wider text-[#8E8E93] mb-1.5">Aufgaben</label>
+              <select id="test-count-select" class="w-full bg-transparent text-sm font-semibold text-white focus:outline-none">
+                <option value="3" class="bg-[#1C1C1E]">3 Aufgaben</option>
+                <option value="5" selected class="bg-[#1C1C1E]">5 Aufgaben</option>
+                <option value="8" class="bg-[#1C1C1E]">8 Aufgaben</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" onclick="startWrittenTest()" class="w-full py-3.5 rounded-2xl bg-[#0A84FF] hover:bg-[#0071E3] active:scale-[0.98] transition text-[15px] font-semibold text-white shadow-lg shadow-[#0A84FF]/25">
+            Probetest generieren
+          </button>
+        </div>
+
+        <div id="test-sheet" class="hidden space-y-4">
+          <div id="test-questions-list" class="space-y-4"></div>
+          <button id="test-reveal-btn" type="button" onclick="revealWrittenSolutions()" class="w-full py-3.5 rounded-2xl bg-[#0A84FF] hover:bg-[#0071E3] active:scale-[0.98] transition text-[15px] font-semibold text-white">
+            Abgeben & Musterlösungen zeigen
+          </button>
+          <button id="test-finish-btn" type="button" onclick="finishWrittenTest()" class="hidden w-full py-3.5 rounded-2xl bg-[#30D158] hover:bg-[#28B84D] active:scale-[0.98] transition text-[15px] font-semibold text-black">
+            Auswertung abschließen
+          </button>
+        </div>
+
+        <div id="test-result" class="hidden ios-card rounded-[28px] p-6 text-center space-y-4">
+          <div id="test-result-emoji" class="text-5xl">🏆</div>
+          <h3 id="test-result-title" class="text-xl font-bold text-white">Auswertung fertig!</h3>
+          <p id="test-result-summary" class="text-sm text-[#AEAEB2]"></p>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-2xl bg-[#30D158]/15 border border-[#30D158]/30 p-3.5">
+              <p id="test-res-correct" class="text-2xl font-bold text-[#30D158]">0</p>
+              <p class="text-[11px] text-[#30D158]/90 font-semibold">Richtig</p>
+            </div>
+            <div class="rounded-2xl bg-[#FF453A]/15 border border-[#FF453A]/30 p-3.5">
+              <p id="test-res-wrong" class="text-2xl font-bold text-[#FF453A]">0</p>
+              <p class="text-[11px] text-[#FF453A]/90 font-semibold">Fehler</p>
+            </div>
+          </div>
+          <button type="button" onclick="resetWrittenTest()" class="w-full py-3.5 rounded-2xl bg-[#0A84FF] hover:bg-[#0071E3] text-[15px] font-semibold text-white transition">
+            Neuen Probetest erstellen
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: REMINDER ==================== -->
+      <section id="tab-reminders" class="tab-fade hidden space-y-4">
+        <div class="pt-1">
+          <h2 class="text-2xl font-bold tracking-tight text-white">Reminder</h2>
+          <p class="text-xs text-[#8E8E93]">Deine festen Lern-Zeitfenster</p>
+        </div>
+        <div class="ios-card rounded-[24px] p-4 flex gap-2">
+          <input id="rem-time" type="time" value="16:30" class="p-2.5 rounded-xl bg-black/50 border border-white/[0.08] text-sm text-white focus:outline-none" />
+          <input id="rem-title" type="text" placeholder="z.B. Englisch im Bus" class="flex-1 p-2.5 rounded-xl bg-black/50 border border-white/[0.08] text-sm text-white placeholder-[#636366] focus:outline-none focus:border-[#0A84FF]" />
+          <button type="button" onclick="addReminder()" class="px-4 rounded-xl bg-[#0A84FF] hover:bg-[#0071E3] text-sm font-semibold text-white">+</button>
+        </div>
+        <div id="reminders-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ==================== TAB 7: NOTENSYSTEM ==================== -->
+      <section id="tab-grades" class="tab-fade hidden space-y-4 pb-6">
+        <div class="flex items-center justify-between pt-1">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-white">Notensystem</h2>
+            <p class="text-xs text-[#8E8E93]">Noten (1–6) erfassen & Durchschnitt im Blick behalten</p>
+          </div>
+          <span id="grades-avg-badge" class="text-xs font-bold text-[#30D158] bg-[#30D158]/15 border border-[#30D158]/30 px-3 py-1.5 rounded-full">Ø –</span>
+        </div>
+
+        <div class="ios-card rounded-[24px] p-5 space-y-3">
+          <h3 class="text-sm font-bold text-white">Neue Note eintragen</h3>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5">
+            <select id="grade-subject" class="p-3 rounded-xl bg-black/50 border border-white/[0.08] text-sm text-white focus:outline-none">
+              <option value="Mathe">Mathe</option>
+              <option value="Englisch">Englisch</option>
+            </select>
+            <input id="grade-value" type="number" min="1" max="6" step="0.5" placeholder="Note (z.B. 2.0)" class="p-3 rounded-xl bg-black/50 border border-white/[0.08] text-sm text-white placeholder-[#636366] focus:outline-none focus:border-[#0A84FF]" />
+            <input id="grade-note" type="text" placeholder="Art (z.B. Klausur, Test)" class="p-3 rounded-xl bg-black/50 border border-white/[0.08] text-sm text-white placeholder-[#636366] focus:outline-none focus:border-[#0A84FF]" />
+            <button type="button" onclick="addGrade()" class="py-3 rounded-xl bg-[#0A84FF] hover:bg-[#0071E3] text-sm font-semibold text-white transition">
+              Speichern
+            </button>
+          </div>
+        </div>
+
+        <div id="grades-subject-summary" class="grid grid-cols-2 md:grid-cols-4 gap-2.5"></div>
+        <div id="grades-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ==================== TAB 8: REGELN & FORMELN ==================== -->
+      <section id="tab-rules" class="tab-fade hidden space-y-4 pb-6">
+        <div class="flex items-center justify-between pt-1">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-white">Regeln & Formeln</h2>
+            <p class="text-xs text-[#8E8E93]">Nachschlagen, eintragen oder mit der Kamera abfotografieren</p>
+          </div>
+          <span id="rules-count-badge" class="text-xs font-semibold text-[#64D2FF] bg-[#0A84FF]/15 border border-[#0A84FF]/30 px-3 py-1.5 rounded-full">0 Einträge</span>
+        </div>
+
+        <!-- Abfotografieren / OCR für Regeln & Formeln -->
+        <div class="ios-card rounded-[24px] p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white">📷 Regel / Formel abfotografieren</h3>
+            <span class="text-[10px] text-[#8E8E93] font-medium">Auto-Scan</span>
+          </div>
+          <label class="block w-full p-3.5 rounded-2xl border border-dashed border-[#0A84FF]/50 bg-[#0A84FF]/10 text-center cursor-pointer hover:bg-[#0A84FF]/15 transition">
+            <span class="text-xs font-semibold text-[#64D2FF]">Foto aufnehmen oder aus Galerie wählen</span>
+            <input type="file" accept="image/*" capture="environment" onchange="handleRuleScanImage(event)" class="hidden" />
+          </label>
+          <p id="rule-scan-status" class="text-xs text-[#8E8E93] text-center hidden"></p>
+        </div>
+
+        <!-- Neue Regel / Formel eintragen -->
+        <div class="ios-card rounded-[24px] p-5 space-y-3">
+          <h3 class="text-sm font-bold text-white">Neue Regel oder Formel eintragen</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <select id="rule-subject" class="p-3 rounded-xl bg-black/50 border border-white/[0.08] text-sm text-white focus:outline-none">
+              <option value="Mathe">Mathe</option>
+              <option value="Physik">Physik</option>
+            </select>
+            <input id="rule-title" type="text" placeholder="Titel (z.B. Binomische Formel 1)" class="md:col-span-2 p-3 rounded-xl bg-black/50 border border-white/[0.08] text-sm text-white placeholder-[#636366] focus:outline-none focus:border-[#0A84FF]" />
+          </div>
+          <textarea id="rule-formula" rows="3" placeholder="Formel oder Regeltext (z.B. (a + b)² = a² + 2ab + b²)" class="w-full p-3 rounded-xl bg-black/50 border border-white/[0.08] text-sm text-white placeholder-[#636366] focus:outline-none focus:border-[#0A84FF]"></textarea>
+          <button type="button" onclick="addRule()" class="w-full py-3 rounded-xl bg-[#0A84FF] hover:bg-[#0071E3] text-sm font-semibold text-white transition">
+            Regel / Formel speichern
+          </button>
+        </div>
+
+        <!-- Suche & Fach-Filter -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="rule-search" type="text" oninput="renderRules()" placeholder="Suchen nach Formel, Begriff oder Regel..." class="flex-1 p-3 rounded-2xl bg-[#1C1C1E]/90 border border-white/[0.08] text-sm text-white placeholder-[#636366] focus:outline-none focus:border-[#0A84FF]" />
+          <select id="rule-filter-subject" onchange="renderRules()" class="p-3 rounded-2xl bg-[#1C1C1E]/90 border border-white/[0.08] text-sm text-white focus:outline-none">
+            <option value="ALL">Alle Fächer</option>
+          </select>
+        </div>
+
+        <div id="rules-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (iOS Floating Tab Bar) -->
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-md md:max-w-3xl bg-[#1C1C1E]/85 backdrop-blur-2xl border border-white/[0.1] rounded-[28px] px-2 py-2 z-30 shadow-2xl shadow-black/60">
+      <div class="grid grid-cols-8 gap-0.5 text-[10px] font-semibold">
+        <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#0A84FF] transition">
+          <span class="text-base">🏠</span><span>Start</span>
+        </button>
+        <button type="button" data-tab="cards" onclick="switchTab('cards')" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#8E8E93] transition">
+          <span class="text-base">🗂️</span><span>Karten</span>
+        </button>
+        <button type="button" data-tab="scan" onclick="switchTab('scan')" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#8E8E93] transition">
+          <span class="text-base">📷</span><span>Scan</span>
+        </button>
+        <button type="button" data-tab="sidequest" onclick="switchTab('sidequest')" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#8E8E93] transition">
+          <span class="text-base">✨</span><span>Quest</span>
+        </button>
+        <button type="button" data-tab="test" onclick="switchTab('test')" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#8E8E93] transition">
+          <span class="text-base">✍️</span><span>Test</span>
+        </button>
+        <button type="button" data-tab="rules" onclick="switchTab('rules')" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#8E8E93] transition">
+          <span class="text-base">📐</span><span>Regeln</span>
+        </button>
+        <button type="button" data-tab="grades" onclick="switchTab('grades')" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#8E8E93] transition">
+          <span class="text-base">📊</span><span>Noten</span>
+        </button>
+        <button type="button" data-tab="reminders" onclick="switchTab('reminders')" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#8E8E93] transition">
+          <span class="text-base">⏰</span><span>Timer</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Toast-Meldung -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-[#1C1C1E] border border-white/15 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition duration-300 z-50"></div>
+
+  <script>
+    const STORAGE_KEY = 'study_on_state_v2';
+
+    const DEFAULT_CARDS = [
+      { subject: 'Englisch', front: 'to achieve', back: 'erreichen' },
+      { subject: 'Englisch', front: 'environment', back: 'Umwelt' },
+      { subject: 'Englisch', front: 'opportunity', back: 'Gelegenheit / Chance' },
+      { subject: 'Mathe', front: 'Satz des Pythagoras', back: 'a² + b² = c²' },
+      { subject: 'Mathe', front: 'Flächeninhalt Dreieck', back: 'A = (g · h) / 2' },
+      { subject: 'Physik', front: 'Formel für Geschwindigkeit', back: 'v = s / t' },
+      { subject: 'Physik', front: 'Ohmsches Gesetz', back: 'U = R · I' },
+      { subject: 'Französisch', front: 'apprendre', back: 'lernen' }
+    ];
+
+    const DEFAULT_RULES = [
+      { subject: 'Mathe', title: 'Punkt- vor Strichrechnung', formula: 'Klammern zuerst, dann · und :, zuletzt + und -.' },
+      { subject: 'Mathe', title: '1. Binomische Formel', formula: '(a + b)² = a² + 2ab + b²' },
+      { subject: 'Mathe', title: 'Satz des Pythagoras', formula: 'a² + b² = c² (nur im rechtwinkligen Dreieck)' },
+      { subject: 'Physik', title: 'Durchschnittsgeschwindigkeit', formula: 'v = s / t  (Weg durch Zeit)' },
+      { subject: 'Deutsch', title: 'Komma vor Konjunktionen', formula: 'Meist vor „aber“, „sondern“, „doch“ sowie bei Nebensätzen.' }
+    ];
+
+    const AVAILABLE_SUBJECTS = [
+      'Mathe', 'Deutsch', 'Englisch', 'Physik', 'Chemie', 'Biologie',
+      'Französisch', 'Spanisch', 'Geschichte', 'Erdkunde', 'Informatik', 'Kunst', 'Musik', 'Sport'
+    ];
+
+    const BASE_SIDEQUESTS = [
+      'Mach 10 Minuten dein Zimmer klar und hör deinen Lieblingssong.',
+      'Lern 5 neue Wörter in einer Sprache, die du cool findest.',
+      'Geh 15 Minuten spazieren – ohne Handy in der Hand.',
+      'Zeichne etwas aus deinem Zimmer in 5 Minuten.',
+      'Probier einen neuen Snack oder ein neues Rezept aus.',
+      'Sortier 20 alte Fotos aus deinem Handy aus.',
+      'Schreib 3 Dinge auf, die diese Woche richtig gut liefen.',
+      'Mach 20 Liegestütze oder 30 Sekunden Plank.',
+      'Schick einem guten Freund eine unerwartete coole Nachricht.',
+      'Lies 10 Seiten in einem Buch oder Artikel deiner Wahl.'
+    ];
+    const SIDEQUESTS = Array.from({ length: 365 }, (_, i) => {
+      const base = BASE_SIDEQUESTS[i % BASE_SIDEQUESTS.length];
+      return `${base}`;
+    });
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.cards)) return saved;
+      } catch (e) {}
+      return {
+        cards: [...DEFAULT_CARDS],
+        cardIndex: 0,
+        streak: 3,
+        xp: 0,
+        correctAnswers: 0,
+        mistakes: 0,
+        testsCompleted: 0,
+        weekly: [1, 2, 0, 3, 1, 0, 0],
+        completedSidequests: [],
+        sidequestIndex: 0,
+        reminders: [
+          { time: '07:45', title: 'Englisch im Bus', active: true },
+          { time: '16:30', title: 'Mathe-Kurzcheck', active: true }
+        ],
+        grades: [
+          { subject: 'Mathe', value: 2.0, label: 'Klassenarbeit' },
+          { subject: 'Englisch', value: 1.5, label: 'Vokabeltest' }
+        ],
+        rules: [...DEFAULT_RULES],
+        subjects: ['Mathe', 'Deutsch', 'Englisch', 'Physik', 'Französisch']
+      };
+    }
+
+    let state = loadState();
+    state.grades = state.grades || [];
+    state.rules = Array.isArray(state.rules) && state.rules.length > 0 ? state.rules : [...DEFAULT_RULES];
+    state.subjects = Array.isArray(state.subjects) && state.subjects.length > 0
+      ? state.subjects
+      : ['Mathe', 'Deutsch', 'Englisch', 'Physik', 'Französisch'];
+    let isFlipped = false;
+    let writtenQuestions = [];
+    let writtenGrades = {};
+    let selectedCardSubject = 'ALL';
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getAllSubjects() {
+      return Array.from(new Set([...AVAILABLE_SUBJECTS, ...(state.subjects || [])]));
+    }
+
+    function toggleSubject(sub) {
+      state.subjects = state.subjects || [];
+      const idx = state.subjects.indexOf(sub);
+      if (idx > -1) {
+        if (state.subjects.length <= 1) {
+          showToast('Mindestens 1 Fach muss aktiv bleiben');
+          return;
+        }
+        state.subjects.splice(idx, 1);
+        showToast(`${sub} entfernt`);
+      } else {
+        state.subjects.push(sub);
+        showToast(`${sub} aktiviert`);
+      }
+      saveState();
+      syncSubjectSelects();
+      renderSubjects();
+    }
+
+    function addCustomSubject() {
+      const input = document.getElementById('new-subject-input');
+      const raw = (input?.value || '').trim();
+      if (!raw) { showToast('Bitte einen Fachnamen eingeben'); return; }
+      const formatted = raw.charAt(0).toUpperCase() + raw.slice(1);
+      state.subjects = state.subjects || [];
+      if (!state.subjects.includes(formatted)) {
+        state.subjects.push(formatted);
+      }
+      input.value = '';
+      saveState();
+      syncSubjectSelects();
+      renderSubjects();
+      showToast(`${formatted} hinzugefügt!`);
+    }
+
+    function renderSubjects() {
+      const active = state.subjects || [];
+      const all = getAllSubjects();
+      const badge = document.getElementById('subjects-count-badge');
+      if (badge) badge.textContent = `${active.length} ${active.length === 1 ? 'Fach' : 'Fächer'}`;
+
+      const chipsEl = document.getElementById('subjects-chips');
+      if (!chipsEl) return;
+      chipsEl.innerHTML = all.map(sub => {
+        const isActive = active.includes(sub);
+        return `
+          <button type="button" onclick="toggleSubject('${escapeHtml(sub).replace(/'/g, "\\'")}')"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold transition border ${
+              isActive
+                ? 'bg-[#0A84FF] text-white border-[#0A84FF] shadow-sm shadow-[#0A84FF]/30'
+                : 'bg-black/40 text-[#8E8E93] border-white/10 hover:text-white'
+            }">
+            ${isActive ? '✓ ' : '+ '}${escapeHtml(sub)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function syncSubjectSelects() {
+      const active = state.subjects || [];
+      const fillSelect = (id, includeAll) => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const prev = sel.value;
+        const options = [];
+        if (includeAll) options.push('<option value="ALL" class="bg-[#1C1C1E]">Alle Fächer</option>');
+        active.forEach(sub => {
+          options.push(`<option value="${escapeHtml(sub)}" class="bg-[#1C1C1E]">${escapeHtml(sub)}</option>`);
+        });
+        sel.innerHTML = options.join('');
+        if (prev && (active.includes(prev) || (includeAll && prev === 'ALL'))) {
+          sel.value = prev;
+        }
+      };
+      fillSelect('new-card-subject', false);
+      fillSelect('test-subject-filter', true);
+      fillSelect('grade-subject', false);
+      fillSelect('rule-subject', false);
+      fillSelect('rule-filter-subject', true);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      t.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.classList.remove('opacity-100');
+        t.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function addReward(xp, message) {
+      state.xp = (state.xp || 0) + xp;
+      saveState();
+      updateHeader();
+      if (message) showToast(`${message} (+${xp} XP)`);
+    }
+
+    function updateHeader() {
+      const lvl = Math.floor((state.xp || 0) / 100) + 1;
+      document.getElementById('header-level').textContent = `Lvl ${lvl}`;
+      document.getElementById('header-xp').textContent = `${state.xp || 0} XP`;
+      document.getElementById('header-streak').textContent = `${state.streak || 0} Tage`;
+    }
+
+    function switchTab(tabName) {
+      ['home', 'cards', 'scan', 'sidequest', 'test', 'rules', 'grades', 'reminders'].forEach(name => {
+        const el = document.getElementById(`tab-${name}`);
+        if (el) el.classList.toggle('hidden', name !== tabName);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('text-[#0A84FF]', active);
+        btn.classList.toggle('text-[#8E8E93]', !active);
+      });
+      if (tabName === 'home') renderHome();
+      if (tabName === 'cards') renderCards();
+      if (tabName === 'sidequest') renderSidequest();
+      if (tabName === 'rules') renderRules();
+      if (tabName === 'grades') renderGrades();
+      if (tabName === 'reminders') renderReminders();
+    }
+
+    function calculateGradeAverage(list) {
+      if (!list || list.length === 0) return null;
+      const sum = list.reduce((acc, g) => acc + Number(g.value || 0), 0);
+      return (sum / list.length).toFixed(2);
+    }
+
+    function renderHome() {
+      updateHeader();
+      document.getElementById('stat-due').textContent = state.cards.length;
+      document.getElementById('stat-correct').textContent = state.correctAnswers || 0;
+      document.getElementById('stat-mistakes').textContent = state.mistakes || 0;
+      document.getElementById('home-sidequest-count').textContent = `${(state.completedSidequests || []).length} / 365`;
+
+      const avg = calculateGradeAverage(state.grades);
+      document.getElementById('home-grade-avg').textContent = avg ? `Ø ${avg}` : '–';
+      document.getElementById('home-grade-count').textContent = `${state.grades.length} ${state.grades.length === 1 ? 'Note' : 'Noten'} erfasst`;
+
+      const activeReminders = (state.reminders || []).filter(r => r.active !== false).sort((a, b) => a.time.localeCompare(b.time));
+      if (activeReminders.length > 0) {
+        document.getElementById('home-next-reminder-time').textContent = `${activeReminders[0].time} Uhr`;
+        document.getElementById('home-next-reminder-title').textContent = activeReminders[0].title;
+      } else {
+        document.getElementById('home-next-reminder-time').textContent = '–';
+        document.getElementById('home-next-reminder-title').textContent = 'Keine Reminder';
+      }
+
+      const xp = state.xp || 0;
+      const lvl = Math.floor(xp / 100) + 1;
+      const inLvl = xp % 100;
+      document.getElementById('reward-level-badge').textContent = `Level ${lvl}`;
+      document.getElementById('reward-xp-bar').style.width = `${Math.max(8, inLvl)}%`;
+      document.getElementById('reward-xp-text').textContent = `${inLvl} / 100 XP bis Level ${lvl + 1}`;
+      document.getElementById('reward-tests-text').textContent = `${state.testsCompleted || 0} Tests abgeschlossen`;
+
+      const days = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+      const weekly = state.weekly || [0, 0, 0, 0, 0, 0, 0];
+      const maxVal = Math.max(4, ...weekly);
+      const total = weekly.reduce((a, b) => a + b, 0);
+      document.getElementById('weekly-total').textContent = `${total} diese Woche`;
+      document.getElementById('weekly-summary').textContent =
+        total >= 15 ? 'Starkes Tempo diese Woche!' : total >= 5 ? 'Guter Rhythmus, bleib dran!' : 'Starte heute eine kurze Runde!';
+
+      document.getElementById('weekly-chart').innerHTML = weekly.map((v, i) => {
+        const pct = Math.max(12, Math.round((v / maxVal) * 100));
+        return `
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-xl bg-gradient-to-t from-[#0A84FF] to-[#64D2FF] transition-all" style="height:${pct}%"></div>
+            <span class="text-[10px] text-[#8E8E93] font-medium">${days[i]}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCards() {
+      const totalBadge = document.getElementById('cards-total-badge');
+      const groupedEl = document.getElementById('cards-by-subject');
+      const deckTabsEl = document.getElementById('deck-tabs');
+
+      // Karten nach Fach gruppieren und alphabetisch sortieren
+      const grouped = {};
+      state.cards.forEach((card, idx) => {
+        const sub = card.subject || 'Allgemein';
+        if (!grouped[sub]) grouped[sub] = [];
+        grouped[sub].push({ card, idx });
+      });
+      const sortedSubjects = Object.keys(grouped).sort((a, b) => a.localeCompare(b, 'de'));
+
+      if (selectedCardSubject !== 'ALL' && !grouped[selectedCardSubject]) {
+        selectedCardSubject = 'ALL';
+      }
+
+      // Karteistapel-Chips rendern
+      if (deckTabsEl) {
+        const allChip = `
+          <button type="button" onclick="selectDeck('ALL')" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-semibold border transition ${
+            selectedCardSubject === 'ALL'
+              ? 'bg-[#0A84FF] text-white border-[#0A84FF]'
+              : 'bg-black/40 text-[#8E8E93] border-white/10 hover:text-white'
+          }">
+            Alle Stapel (${state.cards.length})
+          </button>
+        `;
+        const subjectChips = sortedSubjects.map(sub => {
+          const active = selectedCardSubject === sub;
+          return `
+            <button type="button" data-deck-subject="${encodeURIComponent(sub)}" onclick="selectDeckFromBtn(this)" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-semibold border transition ${
+              active
+                ? 'bg-[#0A84FF] text-white border-[#0A84FF]'
+                : 'bg-black/40 text-[#8E8E93] border-white/10 hover:text-white'
+            }">
+              ${escapeHtml(sub)} (${grouped[sub].length})
+            </button>
+          `;
+        }).join('');
+        deckTabsEl.innerHTML = allChip + subjectChips;
+      }
+
+      // Aktiven Stapel (sortiert nach Fach A->Z) bestimmen
+      const orderedDeck = sortedSubjects.flatMap(sub => grouped[sub]);
+      const activeDeck = selectedCardSubject === 'ALL'
+        ? orderedDeck
+        : (grouped[selectedCardSubject] || []);
+
+      if (activeDeck.length === 0) {
+        document.getElementById('card-counter').textContent = '0 / 0';
+        document.getElementById('card-subject').textContent = selectedCardSubject === 'ALL' ? 'Leer' : selectedCardSubject;
+        document.getElementById('card-text').textContent = 'In diesem Stapel sind noch keine Karten.';
+        document.getElementById('card-hint').textContent = '';
+        if (totalBadge) totalBadge.textContent = '0 Karten';
+        if (groupedEl) {
+          groupedEl.innerHTML = '<div class="rounded-2xl bg-black/40 border border-white/[0.06] p-4 text-xs text-[#8E8E93] text-center">Noch keine Karteikarten vorhanden.</div>';
+        }
+        return;
+      }
+
+      let currentPos = activeDeck.findIndex(item => item.idx === state.cardIndex);
+      if (currentPos === -1) {
+        currentPos = 0;
+        state.cardIndex = activeDeck[0].idx;
+      }
+      const currentEntry = activeDeck[currentPos];
+
+      document.getElementById('card-counter').textContent = `${currentPos + 1} / ${activeDeck.length}`;
+      document.getElementById('card-subject').textContent = currentEntry.card.subject;
+      document.getElementById('card-text').textContent = isFlipped ? currentEntry.card.back : currentEntry.card.front;
+      document.getElementById('card-hint').textContent = isFlipped ? 'Antwort · tippe für Frage' : 'Antippen für Antwort';
+
+      if (totalBadge) {
+        totalBadge.textContent = `${activeDeck.length} ${activeDeck.length === 1 ? 'Karte' : 'Karten'}`;
+      }
+
+      const subjectsToRender = selectedCardSubject === 'ALL' ? sortedSubjects : [selectedCardSubject];
+
+      if (groupedEl) {
+        groupedEl.innerHTML = subjectsToRender.map(sub => {
+          const items = grouped[sub] || [];
+          return `
+            <div class="rounded-2xl bg-black/40 border border-white/[0.06] p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#64D2FF]">${escapeHtml(sub)}</span>
+                <span class="text-[11px] text-[#8E8E93] font-medium">${items.length}</span>
+              </div>
+              <div class="space-y-1.5">
+                ${items.map(({ card, idx }) => `
+                  <div class="flex items-center justify-between gap-3 rounded-xl bg-[#1C1C1E]/90 border border-white/[0.05] px-3 py-2">
+                    <button type="button" onclick="selectCard(${idx})" class="flex-1 text-left min-w-0">
+                      <p class="text-xs font-semibold text-white truncate">${escapeHtml(card.front)}</p>
+                      <p class="text-[11px] text-[#8E8E93] truncate">${escapeHtml(card.back)}</p>
+                    </button>
+                    <button type="button" data-card-index="${idx}" onclick="deleteCardFromBtn(this)" class="shrink-0 text-[11px] font-semibold text-[#FF453A] bg-[#FF453A]/10 hover:bg-[#FF453A]/20 px-2.5 py-1.5 rounded-lg transition">
+                      Löschen
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function selectCard(idx) {
+      if (!Array.isArray(state.cards) || idx < 0 || idx >= state.cards.length) return;
+      state.cardIndex = idx;
+      isFlipped = false;
+      saveState();
+      renderCards();
+    }
+
+    function flipCard() {
+      if (!Array.isArray(state.cards) || state.cards.length === 0) return;
+      isFlipped = !isFlipped;
+      renderCards();
+    }
+
+    function rateCard(known) {
+      if (!Array.isArray(state.cards) || state.cards.length === 0) return;
+      const orderedDeck = [...state.cards]
+        .map((card, idx) => ({ card, idx }))
+        .sort((a, b) => (a.card.subject || 'Allgemein').localeCompare(b.card.subject || 'Allgemein', 'de'));
+      const pool = selectedCardSubject === 'ALL'
+        ? orderedDeck
+        : orderedDeck.filter(item => (item.card.subject || 'Allgemein') === selectedCardSubject);
+      if (pool.length === 0) return;
+
+      const currentPos = Math.max(0, pool.findIndex(item => item.idx === state.cardIndex));
+      const nextEntry = pool[(currentPos + 1) % pool.length];
+      state.cardIndex = nextEntry.idx;
+      isFlipped = false;
+
+      if (known) {
+        state.correctAnswers = (state.correctAnswers || 0) + 1;
+        addReward(10, 'Gewusst!');
+      } else {
+        state.mistakes = (state.mistakes || 0) + 1;
+        addReward(2, 'Weiter üben');
+      }
+
+      state.weekly = state.weekly || [0, 0, 0, 0, 0, 0, 0];
+      const todayIdx = (new Date().getDay() + 6) % 7;
+      state.weekly[todayIdx] = (state.weekly[todayIdx] || 0) + 1;
+      saveState();
+      renderCards();
+      renderHome();
+    }
+
+    function deleteCardFromBtn(btn) {
+      const idx = Number(btn?.dataset?.cardIndex);
+      if (!Number.isInteger(idx)) return;
+      deleteCard(idx);
+    }
+
+    function deleteCard(idx) {
+      if (!Array.isArray(state.cards) || idx < 0 || idx >= state.cards.length) return;
+      const removedSubject = state.cards[idx]?.subject || 'Allgemein';
+      state.cards.splice(idx, 1);
+
+      if (state.cardIndex > idx) {
+        state.cardIndex -= 1;
+      } else if (state.cardIndex === idx) {
+        state.cardIndex = 0;
+      }
+
+      const stillHasSubject = state.cards.some(c => (c.subject || 'Allgemein') === removedSubject);
+      if (selectedCardSubject !== 'ALL' && !stillHasSubject) {
+        selectedCardSubject = 'ALL';
+        state.cardIndex = 0;
+      }
+
+      isFlipped = false;
+      saveState();
+      renderCards();
+      renderHome();
+      showToast('Karteikarte gelöscht');
+    }
+
+    function selectDeckFromBtn(el) {
+      const encoded = el?.dataset?.deckSubject;
+      if (!encoded) return;
+      selectDeck(decodeURIComponent(encoded));
+    }
+
+    function selectDeck(sub) {
+      selectedCardSubject = sub;
+      isFlipped = false;
+      const matchingIdx = sub === 'ALL'
+        ? 0
+        : state.cards.findIndex(c => (c.subject || 'Allgemein') === sub);
+      state.cardIndex = matchingIdx >= 0 ? matchingIdx : 0;
+      saveState();
+      renderCards();
+    }
+
+    function addManualCard() {
+      const subject = document.getElementById('new-card-subject').value;
+      const front = document.getElementById('new-card-front').value.trim();
+      const back = document.getElementById('new-card-back').value.trim();
+      if (!front || !back) { showToast('Bitte Frage & Antwort eingeben'); return; }
+      state.cards.push({ subject, front, back });
+      state.cardIndex = state.cards.length - 1;
+      selectedCardSubject = 'ALL';
+      isFlipped = false;
+      document.getElementById('new-card-front').value = '';
+      document.getElementById('new-card-back').value = '';
+      saveState();
+      renderCards();
+      renderHome();
+      showToast('Lernkarte gespeichert!');
+    }
+
+    async function handleScanImage(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const status = document.getElementById('scan-status');
+      status.classList.remove('hidden');
+      status.textContent = 'Texterkennung läuft...';
+      try {
+        const result = await Tesseract.recognize(file, 'deu+eng');
+        document.getElementById('scan-text').value = result.data.text.trim();
+        status.textContent = 'Text erkannt! Prüfe kurz die Zeilen.';
+      } catch (err) {
+        status.textContent = 'Fehler beim Scannen. Bitte erneut versuchen.';
+      }
+    }
+
+    function saveScannedCards() {
+      const raw = document.getElementById('scan-text').value.trim();
+      if (!raw) { showToast('Kein Text vorhanden'); return; }
+      let added = 0;
+      raw.split('\n').forEach(line => {
+        const parts = line.split(/[-:=]/);
+        if (parts.length >= 2) {
+          const front = parts[0].trim();
+          const back = parts.slice(1).join(' - ').trim();
+          if (front && back) {
+            state.cards.push({ subject: 'Englisch', front, back });
+            added++;
+          }
+        }
+      });
+      if (added > 0) {
+        saveState();
+        document.getElementById('scan-text').value = '';
+        showToast(`${added} Lernkarten erstellt!`);
+      } else {
+        showToast('Format: Wort - Übersetzung');
+      }
+    }
+
+    function renderSidequest() {
+      const idx = state.sidequestIndex || 0;
+      const doneList = state.completedSidequests || [];
+      const isDone = doneList.includes(idx);
+      document.getElementById('sq-progress').textContent = `${doneList.length} / 365`;
+      document.getElementById('sq-badge').textContent = `Tag ${idx + 1} von 365`;
+      document.getElementById('sq-text').textContent = SIDEQUESTS[idx];
+      const btn = document.getElementById('sq-done-btn');
+      btn.textContent = isDone ? '✓ Erledigt (Nochmal tippen zum Zurücksetzen)' : '✓ Als erledigt abhaken (+15 XP)';
+      btn.className = isDone
+        ? 'w-full py-3.5 rounded-2xl bg-white/10 text-sm font-semibold text-[#30D158] transition'
+        : 'w-full py-3.5 rounded-2xl bg-[#30D158] hover:bg-[#28B84D] text-sm font-semibold text-black transition';
+    }
+
+    function changeSidequest(delta) {
+      state.sidequestIndex = ((state.sidequestIndex || 0) + delta + 365) % 365;
+      saveState();
+      renderSidequest();
+    }
+
+    function randomSidequest() {
+      state.sidequestIndex = Math.floor(Math.random() * 365);
+      saveState();
+      renderSidequest();
+    }
+
+    function toggleSidequestDone() {
+      state.completedSidequests = state.completedSidequests || [];
+      const idx = state.sidequestIndex || 0;
+      const pos = state.completedSidequests.indexOf(idx);
+      if (pos === -1) {
+        state.completedSidequests.push(idx);
+        addReward(15, 'Sidequest erledigt!');
+      } else {
+        state.completedSidequests.splice(pos, 1);
+      }
+      saveState();
+      renderSidequest();
+    }
+
+    function startWrittenTest() {
+      const subjectFilter = document.getElementById('test-subject-filter').value;
+      const desiredCount = parseInt(document.getElementById('test-count-select').value, 10) || 5;
+      let pool = state.cards.length > 0 ? [...state.cards] : [...DEFAULT_CARDS];
+      if (subjectFilter !== 'ALL') {
+        const filtered = pool.filter(c => c.subject === subjectFilter);
+        if (filtered.length > 0) pool = filtered;
+      }
+      pool.sort(() => Math.random() - 0.5);
+      writtenQuestions = pool.slice(0, Math.min(desiredCount, pool.length));
+      writtenGrades = {};
+
+      document.getElementById('test-start').classList.add('hidden');
+      document.getElementById('test-result').classList.add('hidden');
+      document.getElementById('test-sheet').classList.remove('hidden');
+      document.getElementById('test-reveal-btn').classList.remove('hidden');
+      document.getElementById('test-finish-btn').classList.add('hidden');
+      document.getElementById('test-progress-badge').textContent = `${writtenQuestions.length} Aufgaben`;
+
+      document.getElementById('test-questions-list').innerHTML = writtenQuestions.map((q, idx) => `
+        <div class="ios-card rounded-[24px] p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64D2FF]">Aufgabe ${idx + 1} · ${escapeHtml(q.subject)}</span>
+            <span id="wq-status-${idx}" class="text-[11px] font-semibold text-[#8E8E93]">Offen</span>
+          </div>
+          <p class="text-[15px] font-semibold text-white leading-snug">${escapeHtml(q.front)}</p>
+          <textarea id="wq-input-${idx}" rows="3" placeholder="Schreibe deine Antwort hier auf..." class="w-full p-3.5 rounded-2xl bg-black/50 border border-white/[0.08] text-sm text-white placeholder-[#636366] focus:outline-none focus:border-[#0A84FF] transition"></textarea>
+          <div id="wq-solution-${idx}" class="hidden space-y-3 pt-2 border-t border-white/[0.08]">
+            <div class="rounded-2xl bg-[#0A84FF]/10 border border-[#0A84FF]/25 p-3.5">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-[#64D2FF] mb-1">Musterlösung</p>
+              <p class="text-sm text-white whitespace-pre-line">${escapeHtml(q.back)}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="wq-btn-right-${idx}" onclick="gradeWrittenQuestion(${idx}, true)" class="py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-[#30D158] transition">✓ Richtig</button>
+              <button type="button" id="wq-btn-wrong-${idx}" onclick="gradeWrittenQuestion(${idx}, false)" class="py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-[#FF453A] transition">✗ Fehler</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function revealWrittenSolutions() {
+      writtenQuestions.forEach((_, idx) => {
+        document.getElementById(`wq-solution-${idx}`).classList.remove('hidden');
+        document.getElementById(`wq-input-${idx}`).disabled = true;
+      });
+      document.getElementById('test-reveal-btn').classList.add('hidden');
+      document.getElementById('test-finish-btn').classList.remove('hidden');
+      document.getElementById('test-progress-badge').textContent = 'Selbstkorrektur';
+      showToast('Vergleiche jetzt deine Antworten!');
+    }
+
+    function gradeWrittenQuestion(idx, isRight) {
+      writtenGrades[idx] = isRight;
+      const rightBtn = document.getElementById(`wq-btn-right-${idx}`);
+      const wrongBtn = document.getElementById(`wq-btn-wrong-${idx}`);
+      const status = document.getElementById(`wq-status-${idx}`);
+      if (isRight) {
+        rightBtn.className = 'py-2.5 rounded-xl bg-[#30D158] text-xs font-bold text-black transition';
+        wrongBtn.className = 'py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-[#8E8E93] transition';
+        status.textContent = 'Richtig';
+        status.className = 'text-[11px] font-semibold text-[#30D158]';
+      } else {
+        wrongBtn.className = 'py-2.5 rounded-xl bg-[#FF453A] text-xs font-bold text-white transition';
+        rightBtn.className = 'py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-[#8E8E93] transition';
+        status.textContent = 'Fehler';
+        status.className = 'text-[11px] font-semibold text-[#FF453A]';
+      }
+    }
+
+    function finishWrittenTest() {
+      let correct = 0;
+      let wrong = 0;
+      writtenQuestions.forEach((_, idx) => {
+        if (writtenGrades[idx] === true) correct += 1;
+        else wrong += 1;
+      });
+      const xpEarned = (correct * 15) + (wrong * 2) + 20;
+      state.correctAnswers = (state.correctAnswers || 0) + correct;
+      state.mistakes = (state.mistakes || 0) + wrong;
+      state.testsCompleted = (state.testsCompleted || 0) + 1;
+      addReward(xpEarned, 'Probetest ausgewertet!');
+
+      document.getElementById('test-sheet').classList.add('hidden');
+      document.getElementById('test-result').classList.remove('hidden');
+      document.getElementById('test-progress-badge').textContent = 'Fertig';
+      document.getElementById('test-res-correct').textContent = correct;
+      document.getElementById('test-res-wrong').textContent = wrong;
+      const ratio = correct / Math.max(1, writtenQuestions.length);
+      document.getElementById('test-result-emoji').textContent = ratio >= 0.8 ? '🏆' : ratio >= 0.5 ? '🔥' : '💪';
+      document.getElementById('test-result-title').textContent = ratio >= 0.8 ? 'Richtig stark!' : ratio >= 0.5 ? 'Gute Leistung!' : 'Guter Start!';
+      document.getElementById('test-result-summary').textContent = `Du hast ${correct} von ${writtenQuestions.length} Aufgaben richtig gelöst (+${xpEarned} XP).`;
+    }
+
+    function resetWrittenTest() {
+      document.getElementById('test-result').classList.add('hidden');
+      document.getElementById('test-start').classList.remove('hidden');
+      document.getElementById('test-progress-badge').textContent = 'Bereit';
+    }
+
+    function renderReminders() {
+      const list = document.getElementById('reminders-list');
+      list.innerHTML = (state.reminders || []).map((r, idx) => `
+        <div class="ios-card rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <p class="text-sm font-semibold text-white">${escapeHtml(r.title)}</p>
+            <p class="text-xs text-[#64D2FF] font-medium">${escapeHtml(r.time)} Uhr</p>
+          </div>
+          <button type="button" onclick="deleteReminder(${idx})" class="text-xs text-[#FF453A] font-semibold px-3 py-1.5 rounded-xl bg-[#FF453A]/10">Löschen</button>
+        </div>
+      `).join('');
+    }
+
+    function addReminder() {
+      const time = document.getElementById('rem-time').value;
+      const title = document.getElementById('rem-title').value.trim();
+      if (!title) { showToast('Bitte Titel eingeben'); return; }
+      state.reminders.push({ time, title, active: true });
+      document.getElementById('rem-title').value = '';
+      saveState();
+      renderReminders();
+      showToast('Reminder hinzugefügt!');
+    }
+
+    function deleteReminder(idx) {
+      state.reminders.splice(idx, 1);
+      saveState();
+      renderReminders();
+    }
+
+    function addGrade() {
+      const subject = document.getElementById('grade-subject').value;
+      const value = parseFloat(document.getElementById('grade-value').value);
+      const label = document.getElementById('grade-note').value.trim() || 'Leistungsnachweis';
+      if (Number.isNaN(value) || value < 1 || value > 6) {
+        showToast('Bitte eine Note zwischen 1.0 und 6.0 eingeben');
+        return;
+      }
+      state.grades.unshift({ subject, value, label });
+      document.getElementById('grade-value').value = '';
+      document.getElementById('grade-note').value = '';
+      saveState();
+      renderGrades();
+      renderHome();
+      showToast('Note gespeichert!');
+    }
+
+    function deleteGrade(idx) {
+      state.grades.splice(idx, 1);
+      saveState();
+      renderGrades();
+      renderHome();
+    }
+
+    function renderGrades() {
+      const grades = state.grades || [];
+      const avg = calculateGradeAverage(grades);
+      document.getElementById('grades-avg-badge').textContent = avg ? `Ø ${avg}` : 'Ø –';
+
+      const bySubject = {};
+      grades.forEach(g => {
+        if (!bySubject[g.subject]) bySubject[g.subject] = [];
+        bySubject[g.subject].push(Number(g.value));
+      });
+
+      const summaryEl = document.getElementById('grades-subject-summary');
+      const subjects = Object.keys(bySubject);
+      summaryEl.innerHTML = subjects.length === 0
+        ? '<div class="ios-card rounded-2xl p-3.5 col-span-2 md:col-span-4 text-xs text-[#8E8E93] text-center">Noch keine Fach-Schnitte vorhanden.</div>'
+        : subjects.map(sub => {
+            const subAvg = (bySubject[sub].reduce((a, b) => a + b, 0) / bySubject[sub].length).toFixed(1);
+            return `
+              <div class="ios-card rounded-2xl p-3.5">
+                <p class="text-[11px] text-[#8E8E93] font-medium">${escapeHtml(sub)}</p>
+                <p class="text-lg font-bold text-[#64D2FF]">Ø ${subAvg}</p>
+              </div>
+            `;
+          }).join('');
+
+      const listEl = document.getElementById('grades-list');
+      listEl.innerHTML = grades.length === 0
+        ? '<div class="ios-card rounded-2xl p-5 text-center text-xs text-[#8E8E93]">Trage oben deine erste Note ein.</div>'
+        : grades.map((g, idx) => `
+            <div class="ios-card rounded-2xl p-4 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold text-white">${escapeHtml(g.subject)} · <span class="text-[#64D2FF]">${Number(g.value).toFixed(1)}</span></p>
+                <p class="text-xs text-[#8E8E93]">${escapeHtml(g.label)}</p>
+              </div>
+              <button type="button" onclick="deleteGrade(${idx})" class="text-xs text-[#FF453A] font-semibold px-3 py-1.5 rounded-xl bg-[#FF453A]/10">Löschen</button>
+            </div>
+          `).join('');
+    }
+
+    async function handleRuleScanImage(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const status = document.getElementById('rule-scan-status');
+      status.classList.remove('hidden');
+      status.textContent = 'Formel / Regel wird erkannt...';
+      try {
+        const result = await Tesseract.recognize(file, 'deu+eng');
+        const cleaned = (result.data.text || '').trim();
+        if (!cleaned) {
+          status.textContent = 'Kein Text erkannt. Bitte nochmal abfotografieren.';
+          return;
+        }
+        const lines = cleaned.split('\n').map(l => l.trim()).filter(Boolean);
+        const title = lines[0]?.slice(0, 60) || 'Gescannte Regel';
+        const formula = lines.slice(1).join('\n') || lines[0];
+        const subject = document.getElementById('rule-subject').value;
+        state.rules.unshift({ subject, title, formula });
+        saveState();
+        renderRules();
+        addReward(10, 'Regel per Foto gespeichert!');
+        status.textContent = `Gespeichert: „${title}“ – du kannst den Text unten noch anpassen.`;
+      } catch (err) {
+        status.textContent = 'Fehler beim Scannen. Bitte erneut versuchen.';
+      }
+    }
+
+    function addRule() {
+      const subject = document.getElementById('rule-subject').value;
+      const title = document.getElementById('rule-title').value.trim();
+      const formula = document.getElementById('rule-formula').value.trim();
+      if (!title || !formula) {
+        showToast('Bitte Titel und Formel/Regel eingeben');
+        return;
+      }
+      state.rules.unshift({ subject, title, formula });
+      document.getElementById('rule-title').value = '';
+      document.getElementById('rule-formula').value = '';
+      saveState();
+      renderRules();
+      addReward(5, 'Regel gespeichert!');
+    }
+
+    function deleteRule(idx) {
+      state.rules.splice(idx, 1);
+      saveState();
+      renderRules();
+      showToast('Regel gelöscht');
+    }
+
+    function renderRules() {
+      const query = (document.getElementById('rule-search')?.value || '').toLowerCase().trim();
+      const subjectFilter = document.getElementById('rule-filter-subject')?.value || 'ALL';
+      const rules = state.rules || [];
+      document.getElementById('rules-count-badge').textContent = `${rules.length} Einträge`;
+
+      const filtered = rules
+        .map((r, originalIdx) => ({ r, originalIdx }))
+        .filter(({ r }) => {
+          const matchesSubject = subjectFilter === 'ALL' || r.subject === subjectFilter;
+          const matchesQuery = !query ||
+            r.title.toLowerCase().includes(query) ||
+            r.formula.toLowerCase().includes(query) ||
+            r.subject.toLowerCase().includes(query);
+          return matchesSubject && matchesQuery;
+        });
+
+      const listEl = document.getElementById('rules-list');
+      listEl.innerHTML = filtered.length === 0
+        ? '<div class="ios-card rounded-2xl p-5 col-span-1 md:col-span-2 text-center text-xs text-[#8E8E93]">Keine passenden Regeln oder Formeln gefunden.</div>'
+        : filtered.map(({ r, originalIdx }) => `
+            <div class="ios-card rounded-[24px] p-5 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#64D2FF] bg-[#0A84FF]/15 px-2.5 py-1 rounded-full">${escapeHtml(r.subject)}</span>
+                  <button type="button" onclick="deleteRule(${originalIdx})" class="text-[11px] text-[#FF453A] font-semibold px-2.5 py-1 rounded-lg bg-[#FF453A]/10">Löschen</button>
+                </div>
+                <h4 class="text-sm font-bold text-white">${escapeHtml(r.title)}</h4>
+                <p class="text-xs text-[#E5E5EA] whitespace-pre-line bg-black/40 border border-white/[0.06] rounded-xl p-3 font-medium">${escapeHtml(r.formula)}</p>
+              </div>
+            </div>
+          `).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncSubjectSelects();
+      renderSubjects();
+      renderHome();
+      renderCards();
+      renderSidequest();
+      renderRules();
+      renderGrades();
+      renderReminders();
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
+```
